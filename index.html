@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Krish Rajput — Developer & Trader</title>
+<meta name="description" content="Final-year CSBS student at Bharati Vidyapeeth (DU), Pune. Full-stack developer and systematic equity trader."/>
+<meta name="theme-color" content="#080810"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080810'/><text y='.85em' font-size='52' font-family='Georgia,serif' font-style='italic' fill='%23c8941e' x='7'>KR</text></svg>"/>
+<!-- Open Graph -->
+<meta property="og:title" content="Krish Rajput — Developer & Trader"/>
+<meta property="og:description" content="Final-year CSBS student at Bharati Vidyapeeth (DU), Pune. Full-stack developer and systematic equity trader."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="og.png"/>
+<meta property="og:url" content="https://krishrajput.vercel.app"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Krish Rajput — Developer & Trader"/>
+<meta name="twitter:description" content="Final-year CSBS student at Bharati Vidyapeeth (DU), Pune. Full-stack developer and systematic equity trader."/>
+<meta name="twitter:image" content="og.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Dark palette */
+  --bg:#080810;
+  --bg2:#0d0d18;
+  --bg3:#111120;
+  --surface:#151525;
+  --border:rgba(255,255,255,.07);
+  --border2:rgba(255,255,255,.12);
+  --gold:#c8941e;
+  --gold-dim:rgba(200,148,30,.35);
+  --gold-faint:rgba(200,148,30,.08);
+  --text:#e8e4da;
+  --text-dim:rgba(232,228,218,.45);
+  --text-faint:rgba(232,228,218,.2);
+  --green:#3fb06a;
+  --accent:#7b5ea7;
+
+  --ff:'Playfair Display',serif;
+  --fm:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fm);overflow-x:hidden;cursor:crosshair}
+
+/* Accessibility — respect reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+/* Noise overlay for depth */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:.025;pointer-events:none;z-index:9999;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  padding:1.2rem 4rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(8,8,16,.85);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.n-logo{font-family:var(--ff);font-size:1.1rem;font-style:italic;color:var(--text)}
+.n-links{display:flex;gap:2.2rem}
+.n-links a{
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-dim);font-weight:400;text-decoration:none;transition:color .25s;
+  font-family:var(--fm);
+}
+.n-links a:hover{color:var(--gold)}
+.n-hamburger{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:32px;height:32px;background:none;border:none;cursor:pointer;padding:2px;
+}
+.n-hamburger span{
+  display:block;width:22px;height:1.5px;background:var(--text-dim);
+  transition:all .3s;transform-origin:center;
+}
+.n-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.n-hamburger.open span:nth-child(2){opacity:0}
+.n-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-mobile{
+  display:none;position:fixed;inset:0;top:57px;
+  background:rgba(8,8,16,.97);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+  z-index:99;
+}
+.nav-mobile.open{display:flex}
+.nav-mobile a{
+  font-size:1.4rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-dim);text-decoration:none;font-family:var(--ff);
+  font-style:italic;transition:color .2s;
+}
+.nav-mobile a:hover{color:var(--gold)}
+
+/* HERO */
+#hero{min-height:96vh;display:grid;grid-template-columns:58% 42%;border-bottom:1px solid var(--border)}
+.h-left{
+  padding:8rem 4rem 5rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-right:1px solid var(--border);
+}
+.h-right{
+  padding:8rem 3rem 5rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--bg2);
+  position:relative;overflow:hidden;
+}
+.h-right::after{
+  content:'';position:absolute;bottom:-80px;right:-80px;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(200,148,30,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.h-tag{
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--text-faint);
+  display:flex;align-items:center;gap:.9rem;margin-bottom:2.5rem;
+}
+.h-tag::before{content:'';width:2rem;height:1px;background:var(--gold);flex-shrink:0}
+.h-name{
+  font-family:var(--ff);
+  font-size:clamp(3.8rem,6.5vw,6rem);
+  font-weight:900;line-height:.88;letter-spacing:-.04em;
+}
+.h-name em{font-style:italic;font-weight:400;color:var(--gold);display:block}
+.h-sub{
+  margin-top:2.2rem;font-size:.78rem;line-height:1.95;
+  color:var(--text-dim);max-width:380px;font-weight:300;
+}
+.h-ctas{display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap}
+.btn-s{
+  padding:.75rem 1.8rem;background:var(--gold);color:#080810;
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;
+  text-decoration:none;transition:all .3s;font-family:var(--fm);
+}
+.btn-s:hover{background:#e0a820}
+.btn-g{
+  padding:.75rem 1.8rem;border:1px solid var(--border2);
+  color:var(--text-dim);font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:400;text-decoration:none;
+  transition:all .3s;font-family:var(--fm);
+}
+.btn-g:hover{border-color:var(--gold);color:var(--gold)}
+.h-avail{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-faint);margin-top:1.5rem;
+}
+.avail-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green);flex-shrink:0;
+  box-shadow:0 0 6px var(--green);
+  animation:pulse-dot 2.5s ease-in-out infinite;
+}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 6px var(--green)}50%{box-shadow:0 0 14px var(--green)}}
+.h-stats{display:flex;gap:0;border-top:1px solid var(--border);margin-top:auto}
+.h-stat{flex:1;padding:1.5rem 1rem 0;border-right:1px solid var(--border)}
+.h-stat:last-child{border-right:none}
+.h-stat:first-child{padding-left:0}
+.h-stat-n{font-family:var(--ff);font-size:2rem;font-weight:900;font-style:italic;color:var(--gold);line-height:1}
+.h-stat-l{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);margin-top:.3rem}
+.h-bignumber{
+  font-family:var(--ff);font-size:clamp(7rem,13vw,11rem);
+  font-weight:900;font-style:italic;
+  color:transparent;-webkit-text-stroke:1px rgba(200,148,30,.15);
+  line-height:1;user-select:none;
+}
+.h-quote{
+  font-family:var(--ff);font-size:.95rem;font-style:italic;
+  color:var(--text-dim);line-height:1.75;
+  border-left:2px solid var(--gold);padding-left:1.2rem;
+  margin-top:auto;
+}
+
+/* TICKER */
+.ticker{
+  background:var(--bg2);
+  color:var(--text-dim);padding:.8rem 0;
+  overflow:hidden;white-space:nowrap;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.t-track{display:inline-flex;animation:tick 30s linear infinite}
+.ticker:hover .t-track{animation-play-state:paused}
+.t-item{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;padding:0 2.5rem;font-weight:400}
+.t-sep{color:var(--gold)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:7rem 4rem}
+.sl{
+  font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--text-faint);display:flex;align-items:center;gap:.9rem;margin-bottom:1.2rem;
+}
+.sl::before{content:'';width:1.8rem;height:1px;background:var(--gold);flex-shrink:0}
+.st{
+  font-family:var(--ff);font-size:clamp(2.4rem,4.5vw,4rem);
+  font-weight:900;letter-spacing:-.03em;line-height:.95;color:var(--text);
+}
+.st em{font-style:italic;font-weight:400;color:var(--gold)}
+
+/* PROJECTS */
+#projects{background:var(--bg);padding-bottom:0}
+.proj-row{
+  display:grid;grid-template-columns:72px 1fr auto;
+  align-items:center;gap:2rem;padding:2rem 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;transition:all .3s;
+}
+.proj-row:first-child{border-top:1px solid var(--border)}
+.proj-row:hover{background:var(--surface);padding-left:1rem;padding-right:1rem;margin:0 -1rem}
+.pn{
+  font-family:var(--fm);font-size:.72rem;font-style:italic;
+  color:var(--text-faint);flex-shrink:0;
+}
+.pname{
+  font-family:var(--ff);font-size:clamp(1.3rem,2.5vw,1.9rem);
+  font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--text);
+}
+.pdesc{font-size:.74rem;color:var(--text-dim);margin-top:.3rem;line-height:1.7;font-weight:300;max-width:520px}
+.pmeta{display:flex;align-items:center;gap:1.5rem;flex-shrink:0}
+.ptags{display:flex;gap:.5rem;flex-wrap:wrap}
+.ptag{
+  font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.22rem .65rem;border:1px solid var(--border2);
+  color:var(--text-faint);transition:all .3s;
+}
+.proj-row:hover .ptag{border-color:var(--gold-dim);color:var(--gold)}
+.parr{font-size:1.3rem;color:var(--border2);transition:all .3s}
+.proj-row:hover .parr{color:var(--gold);transform:translate(3px,-3px)}
+
+/* ABOUT */
+#about{padding:0}
+.about-split{display:grid;grid-template-columns:1fr 1fr;min-height:70vh}
+.a-dark{
+  background:var(--bg2);
+  padding:6rem 4rem;
+  display:flex;flex-direction:column;gap:3rem;
+  border-right:1px solid var(--border);
+}
+.a-light{
+  background:var(--surface);
+  padding:6rem 4rem;
+  display:flex;flex-direction:column;gap:2rem;
+}
+.a-big{
+  font-family:var(--ff);
+  font-size:clamp(2.8rem,5vw,5rem);
+  font-weight:900;font-style:italic;
+  line-height:.92;letter-spacing:-.03em;
+  color:var(--text);
+}
+.a-body{
+  font-size:.78rem;line-height:2;
+  color:var(--text-dim);font-weight:300;max-width:380px;
+}
+.a-body strong{color:var(--text);font-weight:400}
+.coltitle{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--text-faint);padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.8rem;
+}
+.coltitle::before{content:'';width:1.2rem;height:1px;background:var(--gold)}
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.sk{
+  padding:.7rem 0;border-bottom:1px solid var(--border);
+  font-size:.72rem;color:var(--text-dim);font-weight:300;
+  display:flex;align-items:center;gap:.7rem;
+  transition:color .25s;cursor:default;
+}
+.sk::before{
+  content:'';width:4px;height:4px;border-radius:50%;
+  background:var(--border2);flex-shrink:0;transition:background .25s;
+}
+.sk:hover{color:var(--gold)}
+.sk:hover::before{background:var(--gold)}
+
+/* TRADING */
+#trading{background:var(--bg2)}
+.tsl{
+  font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(200,148,30,.7);display:flex;align-items:center;gap:.9rem;margin-bottom:1.2rem;
+}
+.tsl::before{content:'';width:1.8rem;height:1px;background:var(--gold);flex-shrink:0}
+.tst{
+  font-family:var(--ff);font-size:clamp(2.4rem,4.5vw,4rem);
+  font-weight:900;letter-spacing:-.03em;line-height:.95;color:var(--text);
+}
+.tst em{font-style:italic;font-weight:400;color:var(--gold)}
+.t-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:4rem;align-items:start}
+.cpanel{
+  background:var(--bg);padding:2rem;
+  border:1px solid var(--border2);
+}
+.chdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem}
+.ctitle{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-faint)}
+.cstart{font-size:.68rem;color:var(--text-faint);font-family:var(--ff);font-style:italic;margin-top:.3rem}
+.cend{font-size:1.1rem;font-family:var(--ff);font-weight:700;font-style:italic;color:var(--gold)}
+.cxlabels{display:flex;justify-content:space-between;margin-top:.5rem;padding:0 4px}
+.cxlabel{font-size:.58rem;color:var(--text-faint);letter-spacing:.06em}
+.tmetrics{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:1.5rem}
+.tmetric{background:var(--bg2);padding:1.5rem;transition:background .25s}
+.tmetric:hover{background:var(--surface)}
+.tmn{font-family:var(--ff);font-size:2rem;font-weight:900;font-style:italic;line-height:1;color:var(--gold)}
+.tml{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);margin-top:.4rem}
+.ttext{font-size:.78rem;color:var(--text-dim);line-height:2;margin-bottom:1.5rem;font-weight:300}
+.ttext strong{color:var(--text);font-weight:400}
+.tcoltitle{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(200,148,30,.7);
+  padding-bottom:1rem;border-bottom:1px solid var(--gold-dim);
+  display:flex;align-items:center;gap:.8rem;margin-top:2rem;
+}
+.tcoltitle::before{content:'';width:1.2rem;height:1px;background:var(--gold)}
+.tbars{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.2rem}
+.tbrow{display:grid;grid-template-columns:165px 1fr 38px;gap:.8rem;align-items:center}
+.tblbl{font-size:.68rem;color:var(--text-dim)}
+.tbtrack{height:1px;background:rgba(200,148,30,.15)}
+.tbfill{
+  height:100%;background:var(--gold);
+  transform-origin:left;transform:scaleX(0);
+  transition:transform 1.3s cubic-bezier(.16,1,.3,1);
+}
+.tbpct{font-family:var(--ff);font-size:.7rem;font-style:italic;color:var(--text-faint);text-align:right}
+
+/* EXPERIENCE */
+#experience{background:var(--bg)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4rem;margin-top:4rem}
+.ecoltitle{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);padding-bottom:1rem;
+  border-bottom:1px solid var(--border);margin-bottom:1.8rem;
+}
+.ei{margin-bottom:2.2rem;padding-bottom:2.2rem;border-bottom:1px solid var(--border)}
+.ei:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.edate{
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.4rem;
+}
+.erole{
+  font-family:var(--ff);font-size:1rem;font-weight:700;
+  letter-spacing:-.01em;line-height:1.2;margin-bottom:.25rem;color:var(--text);
+}
+.eorg{font-family:var(--ff);font-size:.8rem;font-style:italic;color:var(--text-dim);margin-bottom:.5rem}
+.edesc{font-size:.72rem;color:var(--text-dim);line-height:1.8;font-weight:300}
+.dlbtn{
+  display:inline-flex;align-items:center;gap:.7rem;margin-top:3.5rem;
+  padding:.85rem 1.8rem;border:1px solid var(--border2);
+  color:var(--text-dim);font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:400;text-decoration:none;
+  transition:all .3s;font-family:var(--fm);
+}
+.dlbtn:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+/* CONTACT */
+#contact{
+  background:var(--bg2);color:var(--text);
+  padding:9rem 4rem;text-align:center;
+  position:relative;overflow:hidden;
+  border-top:1px solid var(--border);
+}
+.cbg{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--ff);font-size:20vw;
+  font-weight:900;font-style:italic;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(200,148,30,.04);
+  white-space:nowrap;pointer-events:none;user-select:none;
+}
+.clbl{
+  font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--text-faint);margin-bottom:1.8rem;
+}
+.cbig{
+  font-family:var(--ff);
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:900;font-style:italic;
+  line-height:.9;letter-spacing:-.03em;
+  margin-bottom:1rem;position:relative;z-index:1;color:var(--text);
+}
+.cbig em{color:var(--gold)}
+.cemail{
+  font-size:.88rem;color:var(--text-faint);
+  font-family:var(--fm);font-style:normal;
+  margin-bottom:3rem;position:relative;z-index:1;
+}
+.clinks{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;position:relative;z-index:1}
+.cbtn{
+  padding:.85rem 2.2rem;font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:400;text-decoration:none;
+  transition:all .3s;font-family:var(--fm);
+}
+.cbtn.p{background:var(--gold);color:var(--bg)}
+.cbtn.p:hover{background:#e0a820}
+.cbtn.o{border:1px solid var(--border2);color:var(--text-dim)}
+.cbtn.o:hover{border-color:var(--gold);color:var(--gold)}
+
+/* FOOTER */
+footer{
+  background:var(--bg);padding:1.8rem 4rem;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+footer p{font-size:.6rem;letter-spacing:.1em;color:var(--text-faint);text-transform:uppercase}
+.flinks{display:flex;gap:2rem}
+.flinks a{
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-faint);text-decoration:none;transition:color .3s;
+}
+.flinks a:hover{color:var(--gold)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.vis{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .exp-grid{grid-template-columns:1fr 1fr;gap:3rem}
+  .exp-grid>div:last-child{grid-column:1/-1}
+}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .n-links{display:none}
+  .n-hamburger{display:flex}
+  #hero{grid-template-columns:1fr}
+  .h-right{display:none}
+  section{padding:5rem 1.5rem}
+  .about-split,.t-layout{grid-template-columns:1fr}
+  .exp-grid{grid-template-columns:1fr;gap:2.5rem}
+  .exp-grid>div:last-child{grid-column:auto}
+  .proj-row{grid-template-columns:40px 1fr}
+  .pmeta{display:none}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+  .h-stat{padding:1.2rem .6rem 0}
+  .h-stat-n{font-size:1.5rem}
+  .tbrow{grid-template-columns:120px 1fr 34px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="n-logo">Krish Rajput.</div>
+  <div class="n-links">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#trading">Trading</a>
+    <a href="#experience">Resume</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="n-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="#projects" class="mobile-link">Projects</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#trading" class="mobile-link">Trading</a>
+  <a href="#experience" class="mobile-link">Resume</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<section id="hero">
+  <div class="h-left">
+    <div>
+      <div class="h-tag">Computer Science &amp; Business Systems</div>
+      <h1 class="h-name">Krish<br>Rajput<br><em>Builds &amp; trades.</em></h1>
+      <p class="h-sub">Final-year CSBS student at Bharati Vidyapeeth (DU), Pune. I build software that solves real problems and trade Indian equity markets with systematic, algo-driven strategies.</p>
+      <div class="h-ctas">
+        <a class="btn-s" href="#projects">View projects</a>
+        <a class="btn-g" href="#contact">Get in touch</a>
+      </div>
+      <div class="h-avail"><div class="avail-dot"></div>Open to internships &amp; full-time roles</div>
+    </div>
+    <div class="h-stats">
+      <div class="h-stat"><div class="h-stat-n">6+</div><div class="h-stat-l">Projects shipped</div></div>
+      <div class="h-stat"><div class="h-stat-n">94%</div><div class="h-stat-l">ML accuracy</div></div>
+      <div class="h-stat"><div class="h-stat-n">₹2.8L</div><div class="h-stat-l">Peak corpus</div></div>
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="h-bignumber">KR.</div>
+    <blockquote class="h-quote">"I write code the way I trade — with conviction, a tested system, and a clear exit strategy."</blockquote>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="t-track">
+    <span class="t-item">React</span><span class="t-item t-sep">·</span>
+    <span class="t-item">C++</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Python</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Raspberry Pi</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Machine Learning</span><span class="t-item t-sep">·</span>
+    <span class="t-item">NSE / BSE</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Algo Trading</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Node.js</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Embedded C</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Computer Hardware</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Forex / GBP-INR</span><span class="t-item t-sep">·</span>
+    <span class="t-item">IoT Systems</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Operations Research</span><span class="t-item t-sep">·</span>
+    <span class="t-item">React</span><span class="t-item t-sep">·</span>
+    <span class="t-item">C++</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Python</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Raspberry Pi</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Machine Learning</span><span class="t-item t-sep">·</span>
+    <span class="t-item">NSE / BSE</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Algo Trading</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Node.js</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Embedded C</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Computer Hardware</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Forex / GBP-INR</span><span class="t-item t-sep">·</span>
+    <span class="t-item">IoT Systems</span><span class="t-item t-sep">·</span>
+    <span class="t-item">Operations Research</span><span class="t-item t-sep">·</span>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="reveal">
+    <div class="sl">Selected work</div>
+    <h2 class="st">Projects <em>&amp;</em> builds.</h2>
+  </div>
+  <div style="margin-top:4rem" class="reveal">
+
+    <div class="proj-row">
+      <span class="pn">01</span>
+      <div>
+        <div class="pname">Parkinson's Disease Detector</div>
+        <div class="pdesc">Early-stage detection from voice biomarkers. MFCC feature extraction pipeline + SVM classifier trained on the UCI dataset — 94%+ accuracy on sustained phonation samples.</div>
+      </div>
+      <div class="pmeta">
+        <div class="ptags"><span class="ptag">Python</span><span class="ptag">ML</span><span class="ptag">SVM</span><span class="ptag">MFCC</span></div>
+        <span class="parr">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-row">
+      <span class="pn">02</span>
+      <div>
+        <div class="pname">Legal Clause Detector</div>
+        <div class="pdesc">NLP pipeline that scans contracts and flags high-risk clauses using a fine-tuned transformer. Designed for non-lawyers to understand what they're agreeing to before signing.</div>
+      </div>
+      <div class="pmeta">
+        <div class="ptags"><span class="ptag">Python</span><span class="ptag">NLP</span><span class="ptag">BERT</span><span class="ptag">Transformers</span></div>
+        <span class="parr">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-row">
+      <span class="pn">03</span>
+      <div>
+        <div class="pname">SecureVault — CLI Password Manager</div>
+        <div class="pdesc">Terminal-based encrypted password manager in C++. AES-256 encryption, bcrypt master-password hashing, zero-dependency local vault. No cloud, no telemetry, no attack surface.</div>
+      </div>
+      <div class="pmeta">
+        <div class="ptags"><span class="ptag">C++</span><span class="ptag">AES-256</span><span class="ptag">Cryptography</span></div>
+        <span class="parr">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-row">
+      <span class="pn">04</span>
+      <div>
+        <div class="pname">DevPulse — Developer Productivity Dashboard</div>
+        <div class="pdesc">Full-stack web app aggregating GitHub activity, commit streaks, and PR stats into a real-time productivity dashboard. Built with React, Node.js, and the GitHub REST API.</div>
+      </div>
+      <div class="pmeta">
+        <div class="ptags"><span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">GitHub API</span></div>
+        <span class="parr">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-row">
+      <span class="pn">05</span>
+      <div>
+        <div class="pname">Local Wi-Fi Ad Blocker</div>
+        <div class="pdesc">Network-level DNS ad blocker deployed on Raspberry Pi. Blocks ad-serving domains across every connected device — no per-device configuration required.</div>
+      </div>
+      <div class="pmeta">
+        <div class="ptags"><span class="ptag">Python</span><span class="ptag">DNS</span><span class="ptag">Raspberry Pi</span></div>
+        <span class="parr">↗</span>
+      </div>
+    </div>
+
+    <div class="proj-row">
+      <span class="pn">06</span>
+      <div>
+        <div class="pname">Smart Home Automation System</div>
+        <div class="pdesc">End-to-end home automation with Raspberry Pi, relay modules, and PIR motion sensors. Custom mobile interface for remote appliance control with live sensor feedback.</div>
+      </div>
+      <div class="pmeta">
+        <div class="ptags"><span class="ptag">Raspberry Pi</span><span class="ptag">IoT</span><span class="ptag">Python</span></div>
+        <span class="parr">↗</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about" style="padding:0">
+  <div class="about-split">
+    <div class="a-dark reveal">
+      <div>
+        <div class="sl" style="color:var(--text-faint)">About</div>
+        <div class="a-big">
+          Builder.<br>
+          <span style="color:var(--gold)">Trader.</span><br>
+          <span style="opacity:.22">Engineer.</span>
+        </div>
+      </div>
+      <p class="a-body">Final-year <strong>Computer Science &amp; Business Systems (CSBS)</strong> student at Bharati Vidyapeeth (Deemed University) College of Engineering, Pune — with a foundation in electrical engineering from Cusrow Wadia Institute of Technology.<br><br>I bridge software and business: I build tools that work, trade markets with data-driven systems, and take ideas from zero to shipped. I work best where systems thinking, code, and real-world impact intersect.</p>
+    </div>
+    <div class="a-light reveal">
+      <div class="coltitle">Skills &amp; technologies</div>
+      <div class="sk-grid">
+        <div class="sk">C++ / Python</div>
+        <div class="sk">React / Node.js</div>
+        <div class="sk">Machine Learning</div>
+        <div class="sk">NLP / Transformers</div>
+        <div class="sk">IoT / Raspberry Pi</div>
+        <div class="sk">Embedded C / Arduino</div>
+        <div class="sk">Computer hardware</div>
+        <div class="sk">Electronics (IEC standard)</div>
+        <div class="sk">Algo trading</div>
+        <div class="sk">Technical analysis</div>
+        <div class="sk">Pine Script / TradingView</div>
+        <div class="sk">Zerodha Kite API</div>
+        <div class="sk">DNS / Networking</div>
+        <div class="sk">Git / GitHub</div>
+        <div class="sk">Operations Research</div>
+        <div class="sk">DaVinci Resolve</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trading">
+  <div class="reveal">
+    <div class="tsl">Markets</div>
+    <h2 class="tst">NSE/BSE trading <em>&amp;</em><br>algo strategy.</h2>
+  </div>
+  <div class="t-layout reveal">
+    <div>
+      <div class="cpanel">
+        <div class="chdr">
+          <div>
+            <div class="ctitle">Portfolio growth — NSE/BSE + GBP/INR (2021–2025)</div>
+            <div class="cstart">Started: ₹1,20,000</div>
+          </div>
+          <div style="text-align:right">
+            <div class="cend">₹2,80,000</div>
+            <div class="cstart">+133% over 4 years</div>
+          </div>
+        </div>
+        <svg id="tchart" viewBox="0 0 420 150" width="100%" style="display:block;overflow:visible"></svg>
+        <div class="cxlabels">
+          <span class="cxlabel">2021</span>
+          <span class="cxlabel">2022</span>
+          <span class="cxlabel">2023</span>
+          <span class="cxlabel">2024</span>
+          <span class="cxlabel">2025</span>
+        </div>
+        <div style="display:flex;gap:1.5rem;margin-top:1rem;padding-top:.8rem;border-top:1px solid rgba(200,148,30,.1)">
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <div style="width:20px;height:1px;background:var(--gold)"></div>
+            <span style="font-size:.58rem;color:var(--text-faint);letter-spacing:.06em">Portfolio</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <div style="width:20px;border-top:1px dashed rgba(200,148,30,.35)"></div>
+            <span style="font-size:.58rem;color:var(--text-faint);letter-spacing:.06em">Nifty 50 (relative)</span>
+          </div>
+        </div>
+      </div>
+      <div class="tmetrics">
+        <div class="tmetric"><div class="tmn">4 yrs</div><div class="tml">Live capital</div></div>
+        <div class="tmetric"><div class="tmn">240+</div><div class="tml">Strategies tested</div></div>
+        <div class="tmetric"><div class="tmn">NSE</div><div class="tml">Primary exchange</div></div>
+        <div class="tmetric"><div class="tmn">GBP</div><div class="tml">Forex exposure</div></div>
+      </div>
+    </div>
+    <div>
+      <p class="ttext">Active retail trader on NSE and BSE since 2021 with <strong>real deployed capital</strong>. My primary edge is systematic: I research, backtest, and iterate on algo-driven strategies rather than relying on discretionary calls.</p>
+      <p class="ttext">To date I have designed, backtested, and evaluated over <strong>240 trading strategies</strong> across equity, index futures, and options. I also carry limited <strong>GBP/INR forex exposure</strong> — a small diversification layer, not the primary focus.</p>
+      <p class="ttext">I build custom Python tools using <strong>Zerodha's Kite API</strong> for screening setups, automated backtesting, and live position management. The combination of a CS background and market experience gives me an edge most retail traders simply don't have.</p>
+      <div class="tcoltitle">Skill breakdown</div>
+      <div class="tbars">
+        <div class="tbrow"><span class="tblbl">Technical analysis</span><div class="tbtrack"><div class="tbfill" data-w=".88"></div></div><span class="tbpct">88%</span></div>
+        <div class="tbrow"><span class="tblbl">Algo / strategy design</span><div class="tbtrack"><div class="tbfill" data-w=".82"></div></div><span class="tbpct">82%</span></div>
+        <div class="tbrow"><span class="tblbl">Python backtesting</span><div class="tbtrack"><div class="tbfill" data-w=".74"></div></div><span class="tbpct">74%</span></div>
+        <div class="tbrow"><span class="tblbl">Risk management</span><div class="tbtrack"><div class="tbfill" data-w=".78"></div></div><span class="tbpct">78%</span></div>
+        <div class="tbrow"><span class="tblbl">Forex (GBP/INR)</span><div class="tbtrack"><div class="tbfill" data-w=".38"></div></div><span class="tbpct">38%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="reveal">
+    <div class="sl">Background</div>
+    <h2 class="st">Experience <em>&amp;</em><br>education.</h2>
+  </div>
+  <div class="exp-grid reveal">
+    <div>
+      <div class="ecoltitle">Education</div>
+      <div class="ei">
+        <div class="edate">2022 — 2026</div>
+        <div class="erole">B.E. — Computer Science &amp; Business Systems (CSBS)</div>
+        <div class="eorg">Bharati Vidyapeeth (Deemed University) College of Engineering, Pune</div>
+        <div class="edesc">Final year. Algorithms, ML, IoT, operations research, and business systems integration.</div>
+      </div>
+      <div class="ei">
+        <div class="edate">2019 — 2022</div>
+        <div class="erole">Diploma — Electrical Engineering</div>
+        <div class="eorg">Cusrow Wadia Institute of Technology, Pune</div>
+        <div class="edesc">Electronics, control systems, circuit design, and electrical fundamentals.</div>
+      </div>
+      <div class="ei">
+        <div class="edate">2024</div>
+        <div class="erole">NPTEL — Machine Learning</div>
+        <div class="eorg">IIT (National Programme on Technology Enhanced Learning)</div>
+        <div class="edesc">Bayesian networks, ensemble methods, clustering, and probabilistic graphical models.</div>
+      </div>
+    </div>
+    <div>
+      <div class="ecoltitle">Experience</div>
+      <div class="ei">
+        <div class="edate">Mar 2026 — Jun 2026</div>
+        <div class="erole">Business Development Intern</div>
+        <div class="eorg">Attento — Smart Mobility App, Baner, Pune</div>
+        <div class="edesc">Merchant acquisition, B2B outreach, and brand partnerships for a smart urban mobility platform. Cold pitching, onboarding, and follow-up pipelines.</div>
+      </div>
+      <div class="ei">
+        <div class="edate">May – Jul 2023</div>
+        <div class="erole">Control Systems Technician Intern</div>
+        <div class="eorg">Ganesh Computers, Pune</div>
+        <div class="edesc">Control system configuration for telecom and defence clients. Installation, calibration, and diagnostics on industrial control hardware.</div>
+      </div>
+      <div class="ei">
+        <div class="edate">2021 — Present</div>
+        <div class="erole">Independent Equity Trader</div>
+        <div class="eorg">NSE / BSE — Self-directed</div>
+        <div class="edesc">4 years live trading with real capital. 240+ strategies backtested. Algo-first using Python + Kite API. Minor GBP/INR forex exposure.</div>
+      </div>
+    </div>
+    <div>
+      <div class="ecoltitle">Also noteworthy</div>
+      <div class="ei">
+        <div class="edate">2024 — Ongoing</div>
+        <div class="erole">Mystery Auditor — Used-Car Platform Ops</div>
+        <div class="eorg">Independent, Pune &mdash; Cars24 &amp; Spinny</div>
+        <div class="edesc">Conducting sole-basis mystery audits across Cars24 and Spinny branches — evaluating sales process integrity, pricing transparency, documentation accuracy, and customer experience gaps. Findings compiled into structured reports with actionable ops improvements.</div>
+      </div>
+      <div class="ei">
+        <div class="edate">2024</div>
+        <div class="erole">B2B Operations — Commercial Cleaning</div>
+        <div class="eorg">Self-managed, Pune</div>
+        <div class="edesc">Set up and managed a commercial cleaning business targeting housing societies and offices — client acquisition, worker scheduling, and payments handled end-to-end as sole operator.</div>
+      </div>
+      <div class="ei">
+        <div class="edate">Ongoing</div>
+        <div class="erole">Open-Source Contributor &amp; Side Projects</div>
+        <div class="eorg">GitHub — BETA1776</div>
+        <div class="edesc">Actively building and publishing personal tools — from CLI utilities in C++ to Python automation scripts and React micro-apps. Consistent shipping habit with public commit history.</div>
+      </div>
+    </div>
+  </div>
+  <!-- TODO: swap href to "resume.pdf" and add download attribute once resume.pdf is in the repo root -->
+  <a class="dlbtn reveal" href="https://www.linkedin.com/in/krishrajput111/" target="_blank" rel="noopener noreferrer">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8M4 7l3 3 3-3M2 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    View on LinkedIn
+  </a>
+</section>
+
+<section id="contact">
+  <div class="cbg">Hello.</div>
+  <div class="clbl">Get in touch</div>
+  <h2 class="cbig">Let's work<br><em>together.</em></h2>
+  <p class="cemail">krishrajput1776cosmic@gmail.com</p>
+  <div class="clinks">
+    <a class="cbtn p" href="mailto:krishrajput1776cosmic@gmail.com">Send an email</a>
+    <a class="cbtn o" href="https://www.linkedin.com/in/krishrajput111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="cbtn o" href="https://github.com/BETA1776" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025–2026 Krish Rajput — Pune, India</p>
+  <div class="flinks">
+    <a href="https://github.com/BETA1776" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/in/krishrajput111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:krishrajput1776cosmic@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+/* Hamburger menu */
+const hamburger=document.getElementById('hamburger');
+const navMobile=document.getElementById('navMobile');
+hamburger.addEventListener('click',()=>{
+  const open=navMobile.classList.toggle('open');
+  hamburger.classList.toggle('open',open);
+  hamburger.setAttribute('aria-expanded',open);
+  document.body.style.overflow=open?'hidden':'';
+});
+document.querySelectorAll('.mobile-link').forEach(l=>{
+  l.addEventListener('click',()=>{
+    navMobile.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  });
+});
+
+/* Scroll reveal */
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target)}});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+/* Skill bar animation */
+const bObs=new IntersectionObserver(e=>{
+  e.forEach(x=>{
+    if(x.isIntersecting){
+      x.target.querySelectorAll('.tbfill').forEach((f,i)=>{
+        setTimeout(()=>f.style.transform=`scaleX(${f.dataset.w})`,i*120+200);
+      });
+      bObs.unobserve(x.target);
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll('#trading').forEach(s=>bObs.observe(s));
+
+/* Trading chart */
+function buildChart(){
+  const svg=document.getElementById('tchart');
+  if(!svg)return;
+  const W=420,H=150,PX=6,PY=10;
+  const rng=function*(seed){let s=seed;while(true){s=(s*1664525+1013904223)&0xffffffff;yield(s>>>0)/0xffffffff;}};
+  const gen=rng(42);
+  const r=()=>gen.next().value;
+  const n=100;
+  const raw=[];
+  let v=120;
+  for(let i=0;i<n;i++){
+    let drift=0.008;
+    if(i>=18&&i<=24)drift=-0.045;
+    else if(i>=25&&i<=32)drift=0.02;
+    else if(i>=50&&i<=55)drift=-0.025;
+    else if(i>=56&&i<=62)drift=0.018;
+    else if(i>=75&&i<=88)drift=0.022;
+    const vol=(r()-.5)*0.06;
+    v=v*(1+drift+vol);
+    raw.push(v);
+  }
+  const actualStart=raw[0],actualEnd=raw[n-1];
+  const scaled=raw.map(v=>{const t=(v-actualStart)/(actualEnd-actualStart);return 120+t*(280-120);});
+  const nifty=scaled.map((v,i)=>v*0.82+r()*6+14);
+  const all=[...scaled,...nifty];
+  const mn=Math.min(...all)-4,mx=Math.max(...all)+4;
+  const tx=i=>PX+(i/(n-1))*(W-PX*2);
+  const ty=v=>PY+(1-((v-mn)/(mx-mn)))*(H-PY*2);
+  const pp=scaled.map((v,i)=>({x:tx(i),y:ty(v)}));
+  const np=nifty.map((v,i)=>({x:tx(i),y:ty(v)}));
+  const mk=(tag,attrs)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e;};
+  svg.appendChild(mk('path',{d:'M'+tx(0)+' '+ty(mn)+' '+pp.map(p=>'L'+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ')+' L'+tx(n-1)+' '+ty(mn)+' Z',fill:'rgba(200,148,30,.06)',stroke:'none'}));
+  svg.appendChild(mk('polyline',{points:np.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' '),fill:'none',stroke:'rgba(200,148,30,.25)','stroke-width':'1','stroke-dasharray':'4 3'}));
+  svg.appendChild(mk('polyline',{points:pp.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' '),fill:'none',stroke:'#c8941e','stroke-width':'1.5','stroke-linejoin':'round','stroke-linecap':'round'}));
+  const last=pp[n-1];
+  svg.appendChild(mk('circle',{cx:last.x.toFixed(1),cy:last.y.toFixed(1),r:'3',fill:'#c8941e'}));
+}
+buildChart();
+
+/* Smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
